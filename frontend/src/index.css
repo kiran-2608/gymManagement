@@ -1,3 +1,10 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Add this to prevent the white background from your screenshot */
+body {
+  @apply bg-neutral-950 text-white;
+  margin: 0;
+  font-family: sans-serif;
+}

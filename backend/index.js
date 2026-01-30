@@ -8,6 +8,10 @@ import { connectDB } from './db/connectDB.js'
 
 import authRoutes from './routes/auth.route.js'
 
+import memberRoutes from "./routes/member.route.js";
+
+import trainerRoutes from "./routes/trainerRoutes.js"
+
 
 dotenv.config();
 const app = express()
@@ -22,6 +26,10 @@ app.use(express.json()); // allows us to parse incoming requests: req.body
 app.use(cookieParser()) // allows us to parse incoming cookies
 
 app.use("/api/auth" , authRoutes)
+
+app.use("/api/members", memberRoutes);
+
+app.use("/api/trainers", trainerRoutes);
 
 if (process.env.NODE_ENV === "production") {
 	app.use(express.static(path.join(__dirname, "/frontend/dist")));
